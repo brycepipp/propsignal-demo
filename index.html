@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropSignal 2.0 — Unified Self-Storage, Residential &amp; Commercial OS</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Left Sidebar (AppFolio-familiar navigation) -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-width="1.8"/>
+            <path d="M7.5 19.5V12.2L14 7.5L20.5 12.2V19.5H16.2V14.8H11.8V19.5H7.5Z" fill="#10B981"/>
+            <circle cx="21" cy="7.5" r="2.6" fill="#6366F1"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">PropSignal</span>
+          <span class="brand-sub">Tanna Properties · v2.0</span>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" type="button" title="Close menu" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Overview</div>
+          <button class="nav-item active" type="button" data-tab="dashboard">
+            <span class="nav-icon">&#9635;</span>
+            <span class="nav-label">Command Center</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="calendar">
+            <span class="nav-icon">&#9719;</span>
+            <span class="nav-label">Calendar &amp; Tasks</span>
+            <span class="nav-badge" id="badge-tasks">5</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Portfolio Assets</div>
+          <button class="nav-item" type="button" data-tab="storage">
+            <span class="nav-icon">&#9638;</span>
+            <span class="nav-label">Self-Storage &amp; Gates</span>
+            <span class="nav-badge badge-amber" id="badge-storage">3</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="residential">
+            <span class="nav-icon">&#8962;</span>
+            <span class="nav-label">Residential &amp; Turns</span>
+            <span class="nav-badge" id="badge-turns">4</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="commercial">
+            <span class="nav-icon">&#9645;</span>
+            <span class="nav-label">Commercial &amp; NNN</span>
+            <span class="nav-badge badge-rose" id="badge-coi">2</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Leasing &amp; Ops</div>
+          <button class="nav-item" type="button" data-tab="leasing">
+            <span class="nav-icon">&#9873;</span>
+            <span class="nav-label">Leasing &amp; Fraud Shield</span>
+            <span class="nav-badge badge-rose" id="badge-fraud">1</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="maintenance">
+            <span class="nav-icon">&#9874;</span>
+            <span class="nav-label">Maintenance &amp; Field</span>
+            <span class="nav-badge" id="badge-maint">4</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Finance &amp; Reporting</div>
+          <button class="nav-item" type="button" data-tab="accounting">
+            <span class="nav-icon">&#9783;</span>
+            <span class="nav-label">Accounting &amp; Bill OCR</span>
+            <span class="nav-badge badge-indigo" id="badge-ocr">4</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="reports">
+            <span class="nav-icon">&#9776;</span>
+            <span class="nav-label">Owner Packets</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Intelligence</div>
+          <button class="nav-item" type="button" data-tab="ai-hub">
+            <span class="nav-icon">&#10022;</span>
+            <span class="nav-label">AI Performers Hub</span>
+            <span class="nav-badge badge-emerald">5 ON</span>
+          </button>
+          <button class="nav-item" type="button" data-tab="compare">
+            <span class="nav-icon">&#9878;</span>
+            <span class="nav-label">PropSignal vs AppFolio</span>
+            <span class="nav-badge badge-emerald">14–0</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="portfolio-pill">
+          <span class="status-dot dot-green"></span>
+          <span>All 3 Asset Classes Active</span>
+        </div>
+        <div class="sidebar-meta">
+          <span>31 Total Spaces · 3 LLCs</span>
+          <span>Cloud Gate Sync: Online</span>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Top Command Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" type="button" aria-label="Open menu">&#9776;</button>
+          <button id="cmd-trigger-btn" class="cmd-trigger" type="button" aria-label="Ask Your Portfolio">
+            <span class="cmd-icon">&#10022;</span>
+            <span class="cmd-placeholder">Ask your portfolio anything… e.g. "Who is late?" or "Unlock B-204"</span>
+            <kbd class="cmd-kbd">Ctrl+K</kbd>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <label class="entity-select-wrap" aria-label="Filter by Entity">
+            <select id="entity-filter" class="entity-select">
+              <option value="all">All 3 Asset Classes</option>
+              <option value="storage">Tanna Storage LLC</option>
+              <option value="residential">Tanna Homes LLC</option>
+              <option value="commercial">Main Street Plaza LP</option>
+            </select>
+          </label>
+
+          <button id="offline-toggle-btn" class="topbar-btn" type="button" title="Toggle Offline Field Mode">
+            <span class="status-dot dot-green" id="offline-dot"></span>
+            <span id="offline-label">Online</span>
+            <span id="offline-queue-pill" class="queue-pill hidden">0</span>
+          </button>
+
+          <button id="tenant-preview-btn" class="topbar-btn btn-accent-outline" type="button">
+            <span>&#9643;</span>
+            <span>Preview Tenant App</span>
+          </button>
+
+          <button id="reset-demo-btn" class="icon-btn" type="button" title="Reset Demo Data" aria-label="Reset Demo Data">&#8635;</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Offline Banner -->
+      <div id="offline-banner" class="offline-banner hidden" role="status">
+        <div>
+          <strong>Offline Field Mode Active</strong> — No cell signal simulated. Field inspections save locally to this device and auto-sync when back online.
+        </div>
+        <div class="offline-banner-actions">
+          <span id="offline-banner-count">0 queued items</span>
+          <button class="btn btn-sm btn-emerald" type="button" data-action="toggle-offline">Reconnect &amp; Sync</button>
+        </div>
+      </div>
+
+      <!-- Main Workspace Canvas -->
+      <main id="main-content" class="main-content" role="main"></main>
+    </div>
+  </div>
+
+  <!-- Global Modals -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <!-- Ask Your Portfolio Modal -->
+    <div id="cmd-modal" class="modal-card modal-lg hidden">
+      <div class="modal-header">
+        <div>
+          <h3>&#10022; Ask Your Portfolio</h3>
+          <p class="modal-sub">Natural-language answers &amp; live actions across Self-Storage, Residential, and Commercial</p>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-modals" aria-label="Close">&times;</button>
+      </div>
+      <div class="cmd-input-row">
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a question or command (e.g. Unlock B-204, late rent, COI expiring, NOI comparison)..." autocomplete="off" />
+        <button class="btn btn-emerald" type="button" data-action="run-cmd">Run</button>
+      </div>
+      <div class="cmd-suggestions">
+        <button class="chip" type="button" data-action="cmd-preset" data-query="Who is late right now?">Who is late right now?</button>
+        <button class="chip" type="button" data-action="cmd-preset" data-query="Which COIs expire soon?">Which COIs expire soon?</button>
+        <button class="chip" type="button" data-action="cmd-preset" data-query="How much daily rent are we losing to vacancies?">Daily vacancy loss?</button>
+        <button class="chip" type="button" data-action="cmd-preset" data-query="Compare NOI by asset class">Compare NOI by asset class</button>
+        <button class="chip" type="button" data-action="cmd-preset" data-query="Unlock B-204">Unlock B-204</button>
+        <button class="chip" type="button" data-action="cmd-preset" data-query="Show flagged fraud applicants">Show fraud alerts</button>
+      </div>
+      <div id="cmd-results" class="cmd-results"></div>
+    </div>
+
+    <!-- Tenant & Renter Mobile App Preview Modal -->
+    <div id="tenant-modal" class="modal-card modal-phone hidden">
+      <div class="modal-header">
+        <div>
+          <h3>Tenant &amp; Renter Mobile App Preview</h3>
+          <p class="modal-sub">Experience the zero-friction portal tenants actually enjoy using</p>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-modals" aria-label="Close">&times;</button>
+      </div>
+      <div class="phone-tabs">
+        <button class="phone-tab active" type="button" data-action="switch-phone-tab" data-persona="storage">Storage Renter</button>
+        <button class="phone-tab" type="button" data-action="switch-phone-tab" data-persona="residential">Residential Tenant</button>
+        <button class="phone-tab" type="button" data-action="switch-phone-tab" data-persona="commercial">Commercial Tenant</button>
+      </div>
+      <div class="phone-frame-wrap">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div id="phone-screen" class="phone-screen"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 90-Second Self-Serve Storage Move-In Modal -->
+    <div id="movein-modal" class="modal-card modal-md hidden">
+      <div class="modal-header">
+        <div>
+          <h3>90-Second Self-Serve Storage Move-In</h3>
+          <p class="modal-sub">Assign a real vacant unit, issue a cloud gate PIN, and update the Facility Map live</p>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-modals" aria-label="Close">&times;</button>
+      </div>
+      <div id="movein-body" class="movein-body"></div>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Instant Concierge & Human Escalation Widget -->
+  <div class="concierge-wrap">
+    <div id="concierge-panel" class="concierge-panel hidden">
+      <div class="concierge-header">
+        <div>
+          <strong>Instant Concierge Support</strong>
+          <div class="concierge-sub"><span class="status-dot dot-green"></span> AI + Live Specialist Callback (&lt; 90 sec)</div>
+        </div>
+        <button class="icon-btn icon-btn-light" type="button" data-action="toggle-concierge" aria-label="Close support">&times;</button>
+      </div>
+      <div class="concierge-tabs">
+        <button class="concierge-tab active" type="button" data-action="switch-concierge-tab" data-ctab="ai">AI Help</button>
+        <button class="concierge-tab" type="button" data-action="switch-concierge-tab" data-ctab="human">Human &lt;90s</button>
+        <button class="concierge-tab" type="button" data-action="switch-concierge-tab" data-ctab="idea">Suggest Feature</button>
+      </div>
+      <div id="concierge-body" class="concierge-body"></div>
+    </div>
+    <button id="concierge-fab" class="concierge-fab" type="button" data-action="toggle-concierge" aria-label="Open Instant Concierge Support">
+      <span class="fab-icon">?</span>
+      <span class="fab-label">Live Help</span>
+    </button>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Classic Scripts Only (file:// compatible, zero ES modules) -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/views-core.js"></script>
+  <script src="js/views-assets.js"></script>
+  <script src="js/views-ops.js"></script>
+  <script src="js/views-finance.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
